@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Claude Duet</string>
+<key>CFBundleDisplayName</key><string>Claude Duet</string>
+<key>CFBundleIdentifier</key><string>local.hector.duet-intel</string>
+<key>CFBundleExecutable</key><string>Duet</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>11.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Claude Duet uses the microphone for voice.</string>
+<key>NSCameraUsageDescription</key><string>Claude Duet uses the camera when you share a photo.</string>
+</dict></plist>
