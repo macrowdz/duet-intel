@@ -1,0 +1,33 @@
+name: Build Duet for Intel
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile (Intel + Apple silicon)
+        run: |
+          swiftc -O -target x86_64-apple-macos11 Sources/main.swift -o Duet-x86_64
+          swiftc -O -target arm64-apple-macos11 Sources/main.swift -o Duet-arm64
+          lipo -create Duet-x86_64 Duet-arm64 -output Duet
+          lipo -info Duet
+      - name: Make app
+        run: |
+          mkdir -p "Claude Duet.app/Contents/MacOS" "Claude Duet.app/Contents/Resources"
+          cp Duet "Claude Duet.app/Contents/MacOS/Duet"
+          cp Info.plist "Claude Duet.app/Contents/Info.plist"
+          ditto -c -k --keepParent "Claude Duet.app" Duet-Intel.zip
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Duet-Intel.zip --title "Duet for Intel (build ${GITHUB_SHA::7})" --notes "Unsigned build. Add the icon and open from Applications."
